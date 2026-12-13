@@ -58,9 +58,13 @@ class RepairJobController extends Controller
     {
         $repairJob->load(['vehicle', 'workItems']);
 
-        return view('repair-jobs.show', ['job' => $repairJob]);
+        return view('repair-jobs.show', [
+            'job' => $repairJob,
+            'estimatedTotalInCents' => $repairJob->workItems->sum(
+                fn ($item) => $item->lineTotalInCents()
+            ),
+        ]);
     }
-
     public function edit(RepairJob $repairJob): View
     {
         return view('repair-jobs.edit', [
