@@ -15,6 +15,10 @@
             <a class="navbar-brand" href="{{ route('vehicles.index') }}">
                 Garage Job Tracker
             </a>
+
+            <a class="btn btn-outline-light btn-sm" href="{{ route('repair-jobs.index') }}">
+                Repair Jobs
+            </a>
         </div>
     </nav>
 

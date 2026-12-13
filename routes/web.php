@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\VehicleController;
+use App\Http\Controllers\RepairJobController;
 
 /*
 |--------------------------------------------------------------------------
@@ -16,6 +18,10 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
-
 Route::resource('vehicles', VehicleController::class)
     ->only(['index', 'create', 'store']);
+
+Route::resource('repair-jobs', RepairJobController::class);
+
+Route::post('repair-jobs/{repairJob}/work-items', [RepairJobController::class, 'storeWorkItem'])
+    ->name('repair-jobs.work-items.store');
