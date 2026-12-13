@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Vehicle extends Model
 {
@@ -11,4 +12,9 @@ class Vehicle extends Model
         'make',
         'model',
     ];
+
+    public function repairJobs(): HasMany
+    {
+        return $this->hasMany(RepairJob::class);
+    }
 }
