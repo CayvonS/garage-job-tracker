@@ -40,6 +40,7 @@
                     <th scope="col">Labour hours</th>
                     <th scope="col">Hourly rate</th>
                     <th scope="col">Parts cost</th>
+                    <th scope="col">Line total</th>
                 </tr>
             </thead>
             <tbody>
@@ -49,18 +50,22 @@
                         <td>{{ $item->labour_hours }}</td>
                         <td>€{{ $item->hourly_rate }}</td>
                         <td>€{{ $item->parts_cost }}</td>
+                        <td>€{{ number_format($item->lineTotalInCents() / 100, 2) }}</td>
                     </tr>
                 @empty
-                    <tr><td colspan="4">No work items yet.</td></tr>
+                    <tr><td colspan="5">No work items yet.</td></tr>
                 @endforelse
             </tbody>
         </table>
     </div>
+     <p class="text-end fw-bold mb-3">
+        Estimated job total: €{{ number_format($estimatedTotalInCents / 100, 2) }}
+    </p>
 
     <form method="POST" action="{{ route('repair-jobs.work-items.store', $job) }}"
         class="card card-body mt-3">
         @csrf
-
+   
         <h2 class="h5">Add a work item</h2>
 
         @if ($errors->any())
@@ -95,7 +100,9 @@
                 <input id="parts_cost" name="parts_cost" type="number" class="form-control"
                     min="0" max="999999.99" step="0.01" value="{{ old('parts_cost', '0') }}" required>
             </div>
+            
         </div>
+        
 
         <div>
             <button type="submit" class="btn btn-primary">Add work item</button>
